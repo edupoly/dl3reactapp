@@ -1,5 +1,8 @@
 //code for navbar component
-function Navbar() {
+import { useState } from "react";
+
+function Navbar(props) {
+  var [uname, setUname] = useState("Praveen");
   return (
     <div
       style={{
@@ -13,7 +16,9 @@ function Navbar() {
     >
       <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
         <span style={{ fontSize: "4em" }}>&#128248;</span>
-        <h1>Praveen</h1>
+        <h1>
+          {uname} {props.children} {props.a} {props.b}
+        </h1>
       </div>
       <span
         style={{
