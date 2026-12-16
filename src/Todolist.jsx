@@ -1,12 +1,17 @@
-import { useState } from "react";
-
+import { useState, useEffect } from "react";
+import Todo from "./Todo";
 function Todolist() {
+  console.log("Todolist component loading starts");
+
   var [todos, setTodos] = useState([
     "goto goa",
     "play cricket",
     "pay fee",
     "get veggies",
   ]);
+  useEffect(() => {
+    console.log("Todolist component mounted");
+  }, []);
   function addTodo() {
     var newTodo = document.getElementById("ntd").value;
     setTodos([...todos, newTodo]);
@@ -35,19 +40,10 @@ function Todolist() {
       >
         Add Todo
       </button>
-      <ul>
+      <ul style={{ listStyle: "none", padding: "0px" }}>
         {todos.map((todo, i) => {
           return (
-            <li style={{ padding: "5px" }}>
-              {todo}
-              <button
-                onClick={() => {
-                  deleteTodo(i);
-                }}
-              >
-                Delete
-              </button>
-            </li>
+            <Todo key={i} todo={todo} i={i} deleteTodo={deleteTodo}></Todo>
           );
         })}
       </ul>
