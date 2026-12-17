@@ -1,5 +1,12 @@
+import Login from "./Login";
+
 function App() {
-  return <div className="mybox">Hello App</div>;
+  return (
+    <div className="mybox">
+      Hello App
+      <Login></Login>
+    </div>
+  );
 }
 
 export default App;
