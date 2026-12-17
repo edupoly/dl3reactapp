@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, memo } from "react";
 
 function Todo(props) {
   console.log(props.todo + " loding starts");
@@ -34,7 +34,7 @@ function Todo(props) {
   );
 }
 
-export default Todo;
+export default memo(Todo);
 
 //mounting
 //update

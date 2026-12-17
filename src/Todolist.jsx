@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Todo from "./Todo";
 function Todolist() {
   console.log("Todolist component loading starts");
@@ -9,26 +9,28 @@ function Todolist() {
     "pay fee",
     "get veggies",
   ]);
+
   useEffect(() => {
     console.log("Todolist component mounted");
   }, []);
+
   function addTodo() {
     var newTodo = document.getElementById("ntd").value;
     setTodos([...todos, newTodo]);
   }
-  function deleteTodo(index) {
-    var temp = [...todos];
-    temp.splice(index, 1);
-    setTodos([...temp]);
 
-    // setTodos((oldValues) => {
-    //   return oldValues.filter((t, i) => {
-    //     if (i !== index) {
-    //       return true;
-    //     }
-    //   });
-    // });
-  }
+  var deleteTodo = useMemo(function () {
+    return (index) => {
+      setTodos((prevTodos) => {
+        return prevTodos.filter((todo, i) => {
+          if (i !== index) {
+            return true;
+          }
+        });
+      });
+    };
+  }, []);
+
   return (
     <div className="mybox">
       <h1>Todolist</h1>
