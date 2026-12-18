@@ -7,9 +7,9 @@ function Todolist() {
     "pay fee",
     "get veggies",
   ]);
+  var [newtodo, setNewtodo] = useState("");
   function addTodo() {
-    var newTodo = document.getElementById("ntd").value;
-    setTodos([...todos, newTodo]);
+    setTodos([...todos, newtodo]);
   }
   function deleteTodo(index) {
     var temp = [...todos];
@@ -27,7 +27,12 @@ function Todolist() {
   return (
     <div className="mybox">
       <h1>Todolist</h1>
-      <input type="text" id="ntd" />
+      <input
+        type="text"
+        onChange={(event) => {
+          setNewtodo(event.target.value);
+        }}
+      />
       <button
         onClick={() => {
           addTodo();
