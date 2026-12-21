@@ -10,6 +10,7 @@ import Products from "./Products.jsx";
 import ProductDetails from "./ProductDetails.jsx";
 import Recipes from "./Recipes.jsx";
 import RecipeDetails from "./RecipeDetails.jsx";
+import CartProvider from "./CartContext.jsx";
 
 const router = createBrowserRouter([
   {
@@ -51,5 +52,7 @@ const router = createBrowserRouter([
 ]);
 
 createRoot(document.getElementById("root")).render(
-  <RouterProvider router={router}></RouterProvider>,
+  <CartProvider>
+    <RouterProvider router={router}></RouterProvider>
+  </CartProvider>,
 );
