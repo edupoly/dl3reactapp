@@ -10,7 +10,8 @@ import Products from "./Products.jsx";
 import ProductDetails from "./ProductDetails.jsx";
 import Recipes from "./Recipes.jsx";
 import RecipeDetails from "./RecipeDetails.jsx";
-
+import CartContextProvider from "./CartContextProvider.jsx";
+import Cart from "./Cart.jsx";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -37,6 +38,10 @@ const router = createBrowserRouter([
         element: <ProductDetails></ProductDetails>,
       },
       {
+        path: "/cart",
+        element: <Cart></Cart>,
+      },
+      {
         path: "/recipes",
         element: <Recipes></Recipes>,
         children: [
@@ -51,5 +56,7 @@ const router = createBrowserRouter([
 ]);
 
 createRoot(document.getElementById("root")).render(
-  <RouterProvider router={router}></RouterProvider>,
+  <CartContextProvider>
+    <RouterProvider router={router}></RouterProvider>
+  </CartContextProvider>,
 );
