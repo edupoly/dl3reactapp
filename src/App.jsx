@@ -1,12 +1,12 @@
-import Counter from "./Counter";
-import Todolist from "./Todolist";
+import { Outlet } from "react-router-dom";
+
+import Navbar from "./Navbar";
 
 function App() {
   return (
     <div className="mybox">
-      Hello App
-      <Todolist></Todolist>
-      <Counter></Counter>
+      <Navbar></Navbar>
+      <Outlet></Outlet>
     </div>
   );
 }
